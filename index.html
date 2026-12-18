@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>ROADSTER — Carros de Luxo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,700;0,900;1,900&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><div class="navin">
+<a class="logo" href="#inicio">ROAD<span>STER</span></a>
+<div class="navlinks">
+<a href="#modelos">Modelos</a><a href="#interior">Interior</a><a href="#simulador">Simulador</a><a href="#loja">Showroom</a><a href="#faq">Dúvidas</a>
+</div>
+<a class="btn" style="margin-left:auto" href="https://wa.me/5542999999999?text=Ol%C3%A1!%20Quero%20conhecer%20os%20carros%20da%20ROADSTER." target="_blank" rel="noopener">WhatsApp</a>
+</div></nav>
+
+<header class="hero" id="inicio">
+<div class="giant">ROADSTER</div>
+<div class="wrap hero-grid">
+<div>
+<div class="eyebrow">Carros de luxo · Ponta Grossa — PR</div>
+<h1>O futuro dos <em>superesportivos</em> elétricos</h1>
+<p class="lead">Potência silenciosa, design escultural e tecnologia que responde antes do seu pensamento. Conheça a coleção ROADSTER e sinta o que é dirigir o amanhã, hoje.</p>
+<div class="hero-cta">
+<a class="btn" href="#modelos">Explorar modelos</a>
+<a class="btn ghost" href="#simulador">Simular financiamento</a>
+</div>
+<div class="stats">
+<div class="stat"><b><span data-count="1.8" data-dec="1">0</span>s</b><span>0 a 100 km/h</span></div>
+<div class="stat"><b><span data-count="1020">0</span></b><span>cavalos</span></div>
+<div class="stat"><b><span data-count="350">0</span></b><span>km/h máx.</span></div>
+<div class="stat"><b><span data-count="600">0</span>km</b><span>autonomia</span></div>
+</div>
+</div>
+<div class="hero-car" id="heroCar">
+<img src="roadster.jpg" alt="Superesportivo vermelho visto de cima sobre fundo preto">
+<div class="chip-float cf1">1,8 s<small>0 a 100 km/h</small></div>
+<div class="chip-float cf2">Tração integral<small>4 motores elétricos</small></div>
+</div>
+</div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div id="mq"></div></div>
+
+<section id="performance"><div class="wrap">
+<div class="sec-head reveal">
+<div class="eyebrow">Performance</div>
+<h2>Ultrapasse <em>seus limites</em></h2>
+<p>Segure o acelerador e veja quanto tempo você leva de 0 a 100 km/h. Num ROADSTER elétrico, o torque é instantâneo: 1,8 segundo e o mundo fica para trás.</p>
+</div>
+<div class="accel reveal">
+<div class="gauge">
+<svg viewBox="0 0 260 260"><circle class="track" cx="130" cy="130" r="120"/><circle class="prog" id="prog" cx="130" cy="130" r="120"/></svg>
+<div class="gauge-c"><b id="speed">0</b><span>km/h</span></div>
+</div>
+<div>
+<h3 class="disp" style="font-size:28px;text-transform:uppercase;margin-bottom:10px">Capture momentos ao dirigir</h3>
+<p style="color:var(--mut);line-height:1.65;margin-bottom:22px">Pressione e segure o pedal. Solte para frear. Chegue a 100 km/h e compare com os 1,8 s do nosso superesportivo.</p>
+<button class="btn" id="pedal">SEGURE PARA ACELERAR</button>
+<p id="accelMsg">Pronto quando você estiver.</p>
+</div>
+</div>
+</div></section>
+
+<section id="modelos" style="padding-top:20px"><div class="wrap">
+<div class="sec-head reveal">
+<div class="eyebrow">A coleção</div>
+<h2>Escolha sua <em>marca</em></h2>
+<p>Mercedes-Benz, Bentley, Jaguar, Audi, Aston Martin e BMW — curadoria ROADSTER, pronta entrega e procedência garantida.</p>
+</div>
+<div class="brands" id="brands"></div>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<section id="interior" style="padding-top:20px"><div class="wrap">
+<div class="sec-head reveal">
+<div class="eyebrow">Interior &amp; tecnologia</div>
+<h2>Inteligente. Intuitivo. <em>Futurista.</em></h2>
+<p>Uma cabine desenhada ao redor de você: couro, fibra de carbono e luz ambiente que respira com o carro.</p>
+</div>
+<div class="tabs" id="tabs"></div>
+<div class="interior reveal">
+<img src="interior.jpg" alt="Interior luxuoso de superesportivo com luz ambiente">
+<div class="interior-shade"></div>
+<div class="interior-txt"><h3 id="intTitle"></h3><p id="intText"></p></div>
+</div>
+</div></section>
+
+<section id="simulador" style="padding-top:20px"><div class="wrap">
+<div class="sec-head reveal">
+<div class="eyebrow">Financiamento</div>
+<h2>Simule o <em>seu</em> ROADSTER</h2>
+<p>Escolha o modelo, ajuste a entrada e o prazo. A parcela aparece na hora — e você envia a simulação direto para o nosso WhatsApp.</p>
+</div>
+<div class="sim reveal">
+<div>
+<div class="field"><label for="simModel">Modelo</label><select id="simModel"></select></div>
+<div class="field"><label for="simDown">Entrada <output id="downOut"></output></label>
+<input type="range" id="simDown" min="10" max="80" value="40" step="5"></div>
+<div class="field"><label for="simMonths">Prazo <output id="monthsOut"></output></label>
+<input type="range" id="simMonths" min="12" max="72" value="48" step="12"></div>
+<div class="field"><label for="simRate">Taxa de juros ao mês <output id="rateOut"></output></label>
+<input type="range" id="simRate" min="0.5" max="2.5" value="1.2" step="0.1"></div>
+</div>
+<div class="sim-result">
+<small>Parcela mensal estimada</small>
+<div class="month" id="simMonth">R$ 0</div>
+<p id="simDetail"></p>
+<button class="btn" id="simSend">Enviar simulação no WhatsApp</button>
+</div>
+</div>
+</div></section>
+
+<section id="loja" style="padding-top:20px"><div class="wrap">
+<div class="show">
+<img class="reveal" src="showroom.jpg" alt="Showroom ROADSTER com superesportivos em exposição">
+<div class="reveal">
+<div class="eyebrow">Showroom</div>
+<h2 class="disp" style="font-size:clamp(32px,4.5vw,50px);text-transform:uppercase;margin:12px 0">Agende seu <span style="color:var(--red2);font-style:italic">test drive</span></h2>
+<p style="color:var(--mut);line-height:1.65">Venha conhecer a coleção de perto em Ponta Grossa, tomar um café e sair dirigindo o carro dos seus sonhos.</p>
+<div class="info-list">
+<div><b>Endereço</b><span>Av. Visconde de Mauá, 1000 — Centro, Ponta Grossa/PR</span></div>
+<div><b>Horários</b><span>Seg a sex, 9h às 19h · Sáb, 9h às 16h</span></div>
+<div><b>Contato</b><span>(42) 99999-9999 · contato@roadster.com.br</span></div>
+</div>
+<form class="td" id="tdForm">
+<input type="text" id="tdName" placeholder="Seu nome" required>
+<select id="tdModel"></select>
+<input type="date" id="tdDate" required>
+<button class="btn" type="submit">Agendar pelo WhatsApp</button>
+</form>
+<p style="margin-top:16px"><a href="https://www.google.com/maps/search/?api=1&query=Ponta+Grossa+PR" target="_blank" rel="noopener" style="color:var(--red2);font-weight:800">Ver no Google Maps →</a></p>
+</div>
+</div>
+</div></section>
+
+<section id="faq" class="faq" style="padding-top:20px"><div class="wrap">
+<div class="sec-head reveal"><div class="eyebrow">Dúvidas frequentes</div><h2>Antes de <em>acelerar</em></h2></div>
+<details><summary>Vocês aceitam meu carro na troca?</summary><p>Sim. Avaliamos seu seminovo na hora e abatemos o valor como parte da entrada, com a melhor proposta do mercado de luxo da região.</p></details>
+<details><summary>Os carros têm garantia?</summary><p>Todos os modelos passam por inspeção de 200 itens e saem com garantia ROADSTER de 12 meses, além da garantia de fábrica quando vigente.</p></details>
+<details><summary>Entregam em outras cidades?</summary><p>Entregamos em todo o Brasil com transporte fechado e segurado, e cuidamos de toda a documentação e transferência.</p></details>
+<details><summary>Posso financiar com entrada menor?</summary><p>Sim, trabalhamos com os principais bancos e financeiras premium. Use o simulador acima ou fale com a gente no WhatsApp para uma proposta sob medida.</p></details>
+</div></section>
+
+<footer><div class="wrap foot">
+<div><div class="logo">ROAD<span>STER</span></div><p style="margin-top:8px">Carros de luxo · Ponta Grossa — PR</p></div>
+<div><p>Preços, endereço e WhatsApp são de exemplo, para trocar depois.</p><p style="margin-top:6px">© 2026 ROADSTER. Todos os direitos reservados.</p></div>
+</div></footer>
+
+<a class="wa-float" href="https://wa.me/5542999999999?text=Ol%C3%A1!%20Quero%20conhecer%20os%20carros%20da%20ROADSTER." target="_blank" rel="noopener">WhatsApp</a>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+<div class="modal-box">
+<img id="mImg" src="roadster.jpg" alt="Modelo ROADSTER">
+<div class="modal-txt">
+<button class="close" id="mClose" aria-label="Fechar">✕</button>
+<div class="mk" id="mBrand" style="color:var(--red2);font-size:12px;font-weight:800;letter-spacing:.22em;text-transform:uppercase"></div>
+<h3 id="mName"></h3>
+<p id="mDesc"></p>
+<div class="spec-table" id="mSpecs"></div>
+<div class="price disp" id="mPrice" style="font-size:30px;font-weight:900"></div>
+<button class="btn" id="mSim">Simular financiamento</button>
+<a class="btn ghost" id="mWa" target="_blank" rel="noopener">Tenho interesse — WhatsApp</a>
+</div>
+</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
